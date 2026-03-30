@@ -1,0 +1,34 @@
+[workspace]
+members = ["."]
+
+# Used by `solana-verify` / solana-verifiable-build to pick the Docker image.
+# Solana Foundation's tool also reads this; older forks only look at `solana-program` in Cargo.lock.
+[workspace.metadata.cli]
+solana = "3.0.0"
+
+[package]
+name = "quasar-vault"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+alloc = []
+client = []
+debug = []
+
+[dependencies]
+quasar-lang = { git = "https://github.com/blueshift-gg/quasar", branch = "master" }
+
+[dev-dependencies]
+mollusk-svm = "0.10.3"
+solana-account = { version = "3.4.0" }
+solana-instruction = { version = "3.2.0", features = ["bincode"] }
+# Pins `solana-program` in Cargo.lock so `solana-verify` (older forks) can detect the toolchain.
+# Match [workspace.metadata.cli] above and your local `solana --version` / `cargo build-sbf`.
+solana-program = "3.0.0"
+# Unifies `proc-macro-crate` to 3.0.0 (toml_edit 0.21) so `solana-verify` Docker (Cargo ~1.84) does not
+# hit crates that require `cargo-features = ["edition2024"]` (proc-macro-crate 3.5+ / toml_edit 0.25+).
+proc-macro-crate = "=3.0.0"

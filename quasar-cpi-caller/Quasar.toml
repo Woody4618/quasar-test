@@ -1,0 +1,12 @@
+[project]
+name = "quasar-cpi-caller"
+
+[toolchain]
+type = "solana"
+
+[testing]
+language = "rust"
+
+[testing.rust]
+framework = "mollusk"
+test = "cargo test-sbf"

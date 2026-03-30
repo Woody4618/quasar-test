@@ -1,0 +1,13 @@
+[project]
+name = "quasar-vault"
+
+[toolchain]
+type = "solana"
+
+[testing]
+language = "rust"
+framework = "quasarsvm-rust"
+
+[testing.rust]
+framework = "mollusk"
+test = "cargo test-sbf"
