@@ -418,7 +418,9 @@ CpiCall::<3, 9>::new(
 - **Built-in CU profiler** — `quasar profile --expand` with delta tracking and live `--watch`. No equivalent in Anchor.
 - **CPI ergonomics** — `.transfer().invoke()` is cleaner than `CpiContext`.
 - **Seed QOL** — field names in seeds (`seeds = [b"vault", user]`) instead of `.key().as_ref()`.
+- **Generate code QOL** — Can add code via cli 
 - **Default init space** — calculated automatically from account struct fields.
+  
 
 ### Cons
 
@@ -427,7 +429,8 @@ CpiCall::<3, 9>::new(
 - **Limited T22** — CPI only, no extension reading.
 - **No default discriminators** — you must always pick a number manually.
 - **Beta** — hasn't been through the audits and production volume of Anchor.
-- **CPI ergonomics inconsistency** — some CPIs are method calls on programs (`.transfer().invoke()`), others are on accounts (`.close(token_program, ...)`). Feels natural for some, inconsistent for others.
+- **Less dynamic data** — For accounts and instruction data you can only have dynamic types at the end
+
 
 ### Who should use it?
 
