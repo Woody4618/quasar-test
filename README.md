@@ -420,6 +420,8 @@ CpiCall::<3, 9>::new(
 - **Seed QOL** — field names in seeds (`seeds = [b"vault", user]`) instead of `.key().as_ref()`.
 - **Generate code QOL** — Can add code via cli 
 - **Default init space** — calculated automatically from account struct fields.
+- **No dependencies** — Way less problems managing dependencies going forward
+
   
 
 ### Cons
